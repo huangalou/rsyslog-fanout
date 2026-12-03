@@ -1,0 +1,31 @@
+# 每月檢查一次相依更新。minor / patch 合併成一個 PR，major 個別開 PR 以便單獨評估。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /server
+      - /web
+      - /e2e
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
