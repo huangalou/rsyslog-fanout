@@ -13,6 +13,6 @@
   "license": "ISC",
   "description": "Rsyslog FanOut E2E：透明轉發驗證 + Playwright UI 流程",
   "devDependencies": {
-    "@playwright/test": "^1.62.1"
+    "@playwright/test": "^1.65.1"
   }
 }
