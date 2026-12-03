@@ -1,11 +1,11 @@
-FROM node:22-slim AS web-build
+FROM node:25-slim AS web-build
 WORKDIR /build
 COPY web/package*.json ./
 RUN npm ci
 COPY web/ ./
 RUN npm run build
 
-FROM node:22-slim AS server-build
+FROM node:25-slim AS server-build
 WORKDIR /build
 # better-sqlite3 含 binding.gyp，npm ci 仍會跑 node-gyp 的 configure 階段（即使最終用 bundled prebuild、不需真的編譯），
 # node-gyp 本身仍需要 python3 才能執行，否則 npm ci 會直接失敗
